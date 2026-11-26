@@ -86,14 +86,14 @@
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span>
 <h2 class="text-2xl font-bold">🔄 Os 5 Componentes Fundamentais</h2>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed">O INTELECTO tem exatamente <strong class="text-emerald-400">5 responsabilidades distintas</strong>. Essa divisão não é arbitrária — cada componente pode ser substituído, testado e evoluído independentemente dos outros. É o segredo que mantém o sistema gerenciável.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">O INTELECTO tem exatamente <strong class="text-emerald-400">5 responsabilidades distintas</strong>. Essa divisêo nêo é arbitrária — cada componente pode ser substituído, testado e evoluído independentemente dos outros. É o segredo que mantém o sistema gerenciável.</p>
 <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-emerald-400 mb-4">🧩 Os 5 Componentes</h3>
 <div class="space-y-3">
 <div class="flex items-start space-x-4 p-3 bg-dark-800/50 rounded-lg"><div class="text-2xl">🤖</div><div><strong class="text-emerald-400">Agent</strong><p class="text-sm text-neutral-400 mt-1">O cérebro. Recebe mensagens, monta contexto, decide usar tools ou responder diretamente, orquestra tudo.</p></div></div>
 <div class="flex items-start space-x-4 p-3 bg-dark-800/50 rounded-lg"><div class="text-2xl">🔮</div><div><strong class="text-emerald-400">Providers</strong><p class="text-sm text-neutral-400 mt-1">Acesso aos LLMs. OpenRouter, Ollama, direct API. Qualquer um que implemente BaseProvider funciona.</p></div></div>
 <div class="flex items-start space-x-4 p-3 bg-dark-800/50 rounded-lg"><div class="text-2xl">📡</div><div><strong class="text-emerald-400">Channels</strong><p class="text-sm text-neutral-400 mt-1">Como o usuário se comunica. Telegram, WhatsApp, Discord, CLI. Implementam BaseChannel.</p></div></div>
-<div class="flex items-start space-x-4 p-3 bg-dark-800/50 rounded-lg"><div class="text-2xl">🧠</div><div><strong class="text-emerald-400">Memory</strong><p class="text-sm text-neutral-400 mt-1">Persistência de contexto. SQLite FTS5 com busca semântica BM25 e deduplicação automática.</p></div></div>
+<div class="flex items-start space-x-4 p-3 bg-dark-800/50 rounded-lg"><div class="text-2xl">🧠</div><div><strong class="text-emerald-400">Memory</strong><p class="text-sm text-neutral-400 mt-1">Persistência de contexto. SQLite FTS5 com busca semântica BM25 e deduplicaçêo automática.</p></div></div>
 <div class="flex items-start space-x-4 p-3 bg-dark-800/50 rounded-lg"><div class="text-2xl">🔧</div><div><strong class="text-emerald-400">Tools</strong><p class="text-sm text-neutral-400 mt-1">Ações no mundo real. Google Calendar, GitHub, browser, shell. Implementam BaseTool.</p></div></div>
 </div>
 </div>
@@ -118,7 +118,7 @@
 <div class="ml-4 text-neutral-500">↓</div>
 <div class="flex items-center space-x-3"><div class="w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs font-bold flex-shrink-0">PR</div><span class="text-neutral-300">Provider.chat() → envia para LLM, recebe resposta</span></div>
 <div class="ml-4 text-neutral-500">↓ (se tool_call)</div>
-<div class="flex items-center space-x-3"><div class="w-8 h-8 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center text-xs font-bold flex-shrink-0">TL</div><span class="text-neutral-300">Tool.execute() → executa ação, retorna resultado</span></div>
+<div class="flex items-center space-x-3"><div class="w-8 h-8 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center text-xs font-bold flex-shrink-0">TL</div><span class="text-neutral-300">Tool.execute() → executa açêo, retorna resultado</span></div>
 <div class="ml-4 text-neutral-500">↓ (até max 5 rounds)</div>
 <div class="flex items-center space-x-3"><div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold flex-shrink-0">ME</div><span class="text-neutral-300">Memory.store() → persiste fatos relevantes</span></div>
 <div class="ml-4 text-neutral-500">↓</div>
@@ -138,7 +138,7 @@
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span>
 <h2 class="text-2xl font-bold">🔁 O Agent Loop — Max 5 Rounds</h2>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed">O <strong class="text-emerald-400">loop.py</strong> é o coração do INTELECTO. Ele implementa o padrão ReAct (Reason + Act): a IA pensa, decide agir com uma ferramenta, recebe o resultado, repensa e assim por diante — até chegar em uma resposta final ou atingir o limite de 5 rounds.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">O <strong class="text-emerald-400">loop.py</strong> é o coraçêo do INTELECTO. Ele implementa o padrêo ReAct (Reason + Act): a IA pensa, decide agir com uma ferramenta, recebe o resultado, repensa e assim por diante — até chegar em uma resposta final ou atingir o limite de 5 rounds.</p>
 <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-emerald-400 mb-4">🔄 O Ciclo ReAct</h3>
 <div class="space-y-3">
@@ -160,29 +160,29 @@
 <section class="mb-16">
 <div class="flex items-center space-x-4 mb-6">
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">📁 O Workspace — Configuração em Markdown</h2>
+<h2 class="text-2xl font-bold">📁 O Workspace — Configuraçêo em Markdown</h2>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed">O diretório <strong class="text-emerald-400">workspace/</strong> é onde você define o que seu Jarvis é. Três arquivos Markdown que são lidos e injetados em cada system prompt. Mudar o comportamento da IA não requer alterar código — apenas editar esses arquivos.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">O diretório <strong class="text-emerald-400">workspace/</strong> é onde você define o que seu Jarvis é. Três arquivos Markdown que sêo lidos e injetados em cada system prompt. Mudar o comportamento da IA nêo requer alterar código — apenas editar esses arquivos.</p>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
 <h4 class="font-bold text-emerald-400 mb-2">🧬 SOUL.md</h4>
-<p class="text-sm text-neutral-400 mb-3">A personalidade da IA: nome, tom de voz, valores, estilo de comunicação, limitações éticas. Define quem é o Jarvis.</p>
-<div class="font-mono text-xs text-neutral-500 bg-dark-700 rounded p-2">Você é Atlas, assistente pessoal direto e técnico. Prefere Python. Não tem medo de discordar.</div>
+<p class="text-sm text-neutral-400 mb-3">A personalidade da IA: nome, tom de voz, valores, estilo de comunicaçêo, limitações éticas. Define quem é o Jarvis.</p>
+<div class="font-mono text-xs text-neutral-500 bg-dark-700 rounded p-2">Você é Atlas, assistente pessoal direto e técnico. Prefere Python. Nêo tem medo de discordar.</div>
 </div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
 <h4 class="font-bold text-blue-400 mb-2">📋 AGENTS.md</h4>
-<p class="text-sm text-neutral-400 mb-3">Regras de comportamento: o que fazer, o que nunca fazer, como priorizar tarefas, quando pedir confirmação.</p>
-<div class="font-mono text-xs text-neutral-500 bg-dark-700 rounded p-2">NUNCA execute rm -rf sem confirmação. SEMPRE verifique se arquivos existem antes de sobrescrever.</div>
+<p class="text-sm text-neutral-400 mb-3">Regras de comportamento: o que fazer, o que nunca fazer, como priorizar tarefas, quando pedir confirmaçêo.</p>
+<div class="font-mono text-xs text-neutral-500 bg-dark-700 rounded p-2">NUNCA execute rm -rf sem confirmaçêo. SEMPRE verifique se arquivos existem antes de sobrescrever.</div>
 </div>
 <div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
 <h4 class="font-bold text-amber-400 mb-2">🧠 MEMORY.md</h4>
 <p class="text-sm text-neutral-400 mb-3">Fatos de bootstrap: informações que a IA precisa saber desde a primeira conversa sem precisar ser ensinada.</p>
-<div class="font-mono text-xs text-neutral-500 bg-dark-700 rounded p-2">Usuário: João Silva. Stack: Python, FastAPI. Empresa: Acme Corp. Fuso: America/Sao_Paulo.</div>
+<div class="font-mono text-xs text-neutral-500 bg-dark-700 rounded p-2">Usuário: Joêo Silva. Stack: Python, FastAPI. Empresa: Acme Corp. Fuso: America/Sao_Paulo.</div>
 </div>
 </div>
 <div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
 <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Configuration as Code</h3>
-<p class="text-neutral-300">Os arquivos de workspace são "code" no sentido de que controlam o comportamento do sistema. Versione-os com git, faça backup, e trate mudanças neles com o mesmo cuidado que trata mudanças de código.</p>
+<p class="text-neutral-300">Os arquivos de workspace sêo "code" no sentido de que controlam o comportamento do sistema. Versione-os com git, faça backup, e trate mudanças neles com o mesmo cuidado que trata mudanças de código.</p>
 </div>
 </section>
 <!-- T5 -->
@@ -191,7 +191,7 @@
 <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span>
 <h2 class="text-2xl font-bold">🧩 Contratos de Interface</h2>
 </div>
-<p class="text-neutral-300 mb-6 leading-relaxed">O segredo da extensibilidade do INTELECTO são os <strong class="text-emerald-400">contratos de interface</strong>. Cada tipo de componente tem uma classe base abstrata com métodos obrigatórios. Se você respeita o contrato, seu componente funciona com todo o resto automaticamente.</p>
+<p class="text-neutral-300 mb-6 leading-relaxed">O segredo da extensibilidade do INTELECTO sêo os <strong class="text-emerald-400">contratos de interface</strong>. Cada tipo de componente tem uma classe base abstrata com métodos obrigatórios. Se você respeita o contrato, seu componente funciona com todo o resto automaticamente.</p>
 <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
 <h3 class="text-lg font-semibold text-emerald-400 mb-4">📋 Os 3 Contratos Principais</h3>
 <div class="space-y-4">
@@ -208,7 +208,7 @@
 <div class="bg-dark-800/50 rounded-lg p-4">
 <div class="flex items-center space-x-2 mb-2"><span class="text-amber-400 font-mono text-sm">BaseTool</span><span class="text-neutral-500 text-xs">tools/base.py</span></div>
 <div class="font-mono text-xs text-neutral-400 bg-dark-700 rounded p-3">name: str<br/>description: str<br/>parameters: dict  # JSON Schema<br/>async def execute(**kwargs) → str</div>
-<p class="text-xs text-neutral-500 mt-2">A descrição + parâmetros são enviados ao LLM para ele saber como usar a tool.</p>
+<p class="text-xs text-neutral-500 mt-2">A descriçêo + parâmetros sêo enviados ao LLM para ele saber como usar a tool.</p>
 </div>
 </div>
 </div>
@@ -253,7 +253,7 @@
 <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Fluxo completo</strong><span class="text-neutral-400"> — 8 etapas da mensagem recebida à resposta enviada, cada uma auditável</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>ReAct Loop</strong><span class="text-neutral-400"> — Reason-Act-Observe com limite de 5 rounds como circuit breaker de custo</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Workspace</strong><span class="text-neutral-400"> — SOUL.md (personalidade), AGENTS.md (regras), MEMORY.md (bootstrap facts)</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Contratos</strong><span class="text-neutral-400"> — BaseProvider, BaseChannel, BaseTool garantem plug-and-play de qualquer implementação</span></div></div>
+<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Contratos</strong><span class="text-neutral-400"> — BaseProvider, BaseChannel, BaseTool garantem plug-and-play de qualquer implementaçêo</span></div></div>
 <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Persistência</strong><span class="text-neutral-400"> — memory.db (SQLite FTS5), .secrets (Fernet), audit.log (append-only)</span></div></div>
 </div>
 <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
