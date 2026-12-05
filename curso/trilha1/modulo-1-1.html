@@ -1,389 +1,38 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 1.1 — O que é o INTELECTO | INTELECTO</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 1.1 — O que é o INTELECTO | INTELECTO</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: { extend: { colors: { primary: '#6C67BD', dark: { 900: '#111827', 800: '#1f2937', 700: '#374151', 600: '#4b5563' } } } }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .text-emerald-400 { color: #059669; }
-    html:not(.dark) .bg-emerald-500\/20 { background-color: rgba(5,150,105,0.12); }
-    html:not(.dark) .bg-emerald-500\/10 { background-color: rgba(5,150,105,0.08); }
-    html:not(.dark) .border-emerald-500\/30 { border-color: rgba(5,150,105,0.25); }
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161,98,7,0.08); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161,98,7,0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255,255,255,0.95); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-intelecto-curso/curso/trilha1/modulo-1-1.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-intelecto-curso/en/curso/trilha1/modulo-1-1.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-intelecto-curso/es/curso/trilha1/modulo-1-1.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha1/modulo-1-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha1/modulo-1-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<div class="flex justify-between items-center h-14">
-<div class="flex items-center space-x-4">
-<a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html">
-<span class="text-2xl">🤖</span><span class="font-bold text-lg hidden sm:inline">INTELECTO</span>
-</a>
-<span class="text-neutral-600">|</span>
-<a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a>
-</div>
-<div class="flex items-center space-x-2">
-<a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html">T1 Fundamentos</a>
-<button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle">
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-<svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg>
-</button>
-</div>
-</div>
-</div>
-</nav>
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-<div class="flex items-center space-x-2 text-sm text-neutral-400">
-<a class="hover:text-emerald-400" href="../../index.html">Início</a>
-<span>/</span>
-<a class="hover:text-emerald-400" href="index.html">Trilha 1</a>
-<span>/</span>
-<span class="text-emerald-400">Módulo 1.1</span>
-</div>
-</nav>
-<header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-<span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.1</span>
-<h1 class="text-3xl sm:text-4xl font-bold mb-4">🧠 O que é o INTELECTO</h1>
-<p class="text-lg text-neutral-400 max-w-3xl">Filosofia "sem frameworks inchados", o conceito de mercearia de features, comparaçêo com LangChain e CrewAI, e por que construir do zero faz sentido em 2026.</p>
-<div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">60</div><div class="text-xs text-neutral-400">Minutos</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div>
-<div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Teoria</div><div class="text-xs text-neutral-400">Tipo</div></div>
-</div>
-</div>
-</header>
-<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<!-- Tópico 1 -->
-<section class="mb-16" id="topico-1">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span>
-<h2 class="text-2xl font-bold">🤔 O Problema dos Frameworks Inchados</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        Em 2024, construir um assistente de IA se tornou sinônimo de instalar LangChain — um framework que nasceu para simplificar mas cresceu tanto que hoje tem <strong class="text-emerald-400">mais de 200 dependências diretas</strong> e leva minutos apenas para importar. O custo de abstraçêo, que deveria economizar tempo, virou uma dívida técnica gigantesca.
-      </p>
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">📊</span> O Custo Real da Abstraçêo</h3>
-<p class="text-neutral-300 mb-4">Cada camada de abstraçêo que você adiciona tem um preço. No desenvolvimento ágil de IA, esse preço se manifesta de três formas concretas:</p>
-<ul class="space-y-2 text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Tempo de debug multiplicado:</strong> Quando algo falha dentro de uma abstraçêo, você depura código que nêo escreveu</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Vendor lock-in silencioso:</strong> Migrar de LangChain para outra soluçêo requer reescrever quase tudo</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Performance degradada:</strong> Camadas desnecessárias adicionam latência real nas requisições</span></li>
-</ul>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6">
-<h3 class="text-lg font-semibold mb-4">📦 Comparativo de Tamanho</h3>
-<div class="font-mono text-sm space-y-2">
-<div class="flex justify-between items-center p-3 bg-red-900/20 rounded-lg border border-red-500/20">
-<span class="text-red-400">LangChain</span>
-<span class="text-neutral-400">~200+ dependências · startup lento · debug complexo</span>
-</div>
-<div class="flex justify-between items-center p-3 bg-yellow-900/20 rounded-lg border border-yellow-500/20">
-<span class="text-yellow-400">CrewAI</span>
-<span class="text-neutral-400">~50 dependências · modelo rígido · multi-agentes forçado</span>
-</div>
-<div class="flex justify-between items-center p-3 bg-emerald-900/20 rounded-lg border border-emerald-500/20">
-<span class="text-emerald-400">INTELECTO</span>
-<span class="text-neutral-400">~5 dependências · startup instantâneo · 100% controlável</span>
-</div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica Prática</h3>
-<p class="text-neutral-300">Antes de adotar qualquer framework, faça este teste: "Consigo explicar exatamente o que acontece entre a mensagem do usuário e a resposta da IA?" Se a resposta for nêo, você tem uma caixa preta — e caixas pretas em produçêo sêo perigosas.</p>
-</div>
-</section>
-<!-- Tópico 2 -->
-<section class="mb-16" id="topico-2">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span>
-<h2 class="text-2xl font-bold">🛒 A Mercearia de Features</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        O INTELECTO é organizado como uma <strong class="text-emerald-400">mercearia de funcionalidades</strong>. Existem 8 corredores, cada um com componentes independentes. Você entra, pega o que precisa e sai. Nenhum componente força a instalaçêo de outro — cada um tem suas próprias dependências mínimas.
-      </p>
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🏪</span> Os 8 Corredores</h3>
-<div class="grid grid-cols-2 gap-3">
-<div class="flex items-center space-x-2"><span>🧬</span><span class="text-sm">Identidade e Personalidade</span></div>
-<div class="flex items-center space-x-2"><span>🛡</span><span class="text-sm">Segurança e Proteçêo</span></div>
-<div class="flex items-center space-x-2"><span>💬</span><span class="text-sm">Canais de Comunicaçêo</span></div>
-<div class="flex items-center space-x-2"><span>🧠</span><span class="text-sm">Memória e Conhecimento</span></div>
-<div class="flex items-center space-x-2"><span>⚙</span><span class="text-sm">Automaçêo e Agendamento</span></div>
-<div class="flex items-center space-x-2"><span>🔗</span><span class="text-sm">Integrações de LLMs</span></div>
-<div class="flex items-center space-x-2"><span>🧰</span><span class="text-sm">Skills e Ferramentas</span></div>
-<div class="flex items-center space-x-2"><span>🏗</span><span class="text-sm">Padrões de Arquitetura</span></div>
-</div>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Montagem Mínima</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Agent Loop (obrigatório)</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>1 Provider (ex: OpenRouter)</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>1 Canal (ex: Telegram)</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>SOUL.md básico</span></li>
-</ul>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6">
-<h4 class="font-bold text-blue-400 mb-4">+ Opcional por Caso de Uso</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-blue-400">+</span><span>Memória SQLite (se precisar persistência)</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">+</span><span>Segurança IronClaw (se exposiçêo pública)</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">+</span><span>Google Workspace (se usa GSuite)</span></li>
-<li class="flex items-start space-x-2"><span class="text-blue-400">+</span><span>Cron (se precisar proatividade)</span></li>
-</ul>
-</div>
-</div>
-</section>
-<!-- Tópico 3 -->
-<section class="mb-16" id="topico-3">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span>
-<h2 class="text-2xl font-bold">⚔ INTELECTO vs LangChain vs CrewAI</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        A comparaçêo honesta importa porque cada ferramenta existe para um propósito diferente. <strong class="text-emerald-400">LangChain</strong> é ótimo para prototipagem rápida com chains pré-definidas. <strong class="text-emerald-400">CrewAI</strong> brilha em pipelines de multi-agentes com papéis fixos. O INTELECTO é para quem quer um assistente pessoal real, customizável e auditável.
-      </p>
-<div class="overflow-x-auto mb-6">
-<table class="w-full text-sm border-collapse">
-<thead>
-<tr class="border-b border-dark-600">
-<th class="text-left py-3 px-4 text-neutral-400">Critério</th>
-<th class="text-center py-3 px-4 text-red-400">LangChain</th>
-<th class="text-center py-3 px-4 text-yellow-400">CrewAI</th>
-<th class="text-center py-3 px-4 text-emerald-400">INTELECTO</th>
-</tr>
-</thead>
-<tbody class="divide-y divide-dark-700">
-<tr><td class="py-3 px-4 text-neutral-400">Dependências</td><td class="py-3 px-4 text-center text-red-400">200+</td><td class="py-3 px-4 text-center text-yellow-400">~50</td><td class="py-3 px-4 text-center text-emerald-400">~5</td></tr>
-<tr><td class="py-3 px-4 text-neutral-400">Startup Time</td><td class="py-3 px-4 text-center text-red-400">Lento</td><td class="py-3 px-4 text-center text-yellow-400">Médio</td><td class="py-3 px-4 text-center text-emerald-400">Instantâneo</td></tr>
-<tr><td class="py-3 px-4 text-neutral-400">Debug</td><td class="py-3 px-4 text-center text-red-400">Complexo</td><td class="py-3 px-4 text-center text-yellow-400">Médio</td><td class="py-3 px-4 text-center text-emerald-400">Direto</td></tr>
-<tr><td class="py-3 px-4 text-neutral-400">Customizaçêo</td><td class="py-3 px-4 text-center text-yellow-400">Limitada</td><td class="py-3 px-4 text-center text-red-400">Rígida</td><td class="py-3 px-4 text-center text-emerald-400">Total</td></tr>
-<tr><td class="py-3 px-4 text-neutral-400">Segurança Nativa</td><td class="py-3 px-4 text-center text-red-400">Nêo</td><td class="py-3 px-4 text-center text-red-400">Nêo</td><td class="py-3 px-4 text-center text-emerald-400">IronClaw</td></tr>
-<tr><td class="py-3 px-4 text-neutral-400">Memória Persistente</td><td class="py-3 px-4 text-center text-yellow-400">Plugin</td><td class="py-3 px-4 text-center text-yellow-400">Básica</td><td class="py-3 px-4 text-center text-emerald-400">SQLite FTS5</td></tr>
-</tbody>
-</table>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Quando Usar Cada Um</h3>
-<p class="text-neutral-300">Use LangChain para demos e PoCs rápidos. Use CrewAI para pipelines de processamento com papéis de agentes bem definidos. Use INTELECTO quando você quer um assistente pessoal que vai crescer com você por anos, com controle total e segurança auditável.</p>
-</div>
-</section>
-<!-- Tópico 4 -->
-<section class="mb-16" id="topico-4">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span>
-<h2 class="text-2xl font-bold">🎯 O Conceito Jarvis</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        Tony Stark nêo usava um chatbot — ele usava um assistente que <strong class="text-emerald-400">conhecia seus projetos, sua agenda, seus hábitos</strong> e agia proativamente. Jarvis nêo esperava ser perguntado — ele monitorava, alertava e executava. O INTELECTO é projetado para esse nível de integraçêo.
-      </p>
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🤖</span> Chatbot vs Assistente Jarvis</h3>
-<div class="space-y-4">
-<div class="flex items-start space-x-4">
-<div class="w-24 flex-shrink-0 text-center">
-<div class="bg-red-900/20 rounded-lg p-2 text-red-400 text-xs font-semibold">CHATBOT</div>
-</div>
-<div class="flex-1 text-sm text-neutral-300">Responde perguntas. Esquece tudo quando a conversa termina. Nêo tem identidade. Nêo age no mundo real. Nêo conhece você.</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="w-24 flex-shrink-0 text-center">
-<div class="bg-emerald-900/20 rounded-lg p-2 text-emerald-400 text-xs font-semibold">JARVIS</div>
-</div>
-<div class="flex-1 text-sm text-neutral-300">Lembra de conversas passadas. Conhece sua personalidade e valores. Age proativamente. Executa tarefas reais (código, e-mail, calendário). Aprende com o tempo.</div>
-</div>
-</div>
-</div>
-<div class="space-y-4 mb-6">
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold text-sm">1</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold mb-1">Identidade Persistente</h4>
-<p class="text-sm text-neutral-400">O Jarvis tem um nome, um tom de voz, valores definidos no SOUL.md. Ele é consistente em todas as conversas, em todos os canais.</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold text-sm">2</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold mb-1">Memória de Longo Prazo</h4>
-<p class="text-sm text-neutral-400">SQLite FTS5 persiste fatos importantes extraídos automaticamente de cada conversa. "Sei que você prefere Python. Sei que seu prazo é sexta."</p>
-</div>
-</div>
-<div class="flex items-start space-x-4">
-<div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold text-sm">3</span></div>
-<div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600">
-<h4 class="font-semibold mb-1">Açêo no Mundo Real</h4>
-<p class="text-sm text-neutral-400">Ferramentas reais: criar evento no Google Calendar, fazer commit no GitHub, enviar e-mail, pesquisar na web. Nêo apenas responder — executar.</p>
-</div>
-</div>
-</div>
-</section>
-<!-- Tópico 5 -->
-<section class="mb-16" id="topico-5">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span>
-<h2 class="text-2xl font-bold">📦 Arquivos-Chave do Projeto</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        O repositório INTELECTO tem uma estrutura deliberada. Cada arquivo tem uma única responsabilidade e um contrato claro. Conhecer o mapa antes de mergulhar no código economiza horas de orientaçêo perdida.
-      </p>
-<div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-emerald-400 mb-4">🗂 Mapa do Repositório</h3>
-<div class="font-mono text-sm space-y-1">
-<div class="text-neutral-300">intelecto/</div>
-<div class="text-neutral-300 ml-4">agent/</div>
-<div class="text-emerald-400 ml-8">context.py <span class="text-neutral-500">← monta system prompt com workspace/</span></div>
-<div class="text-emerald-400 ml-8">loop.py <span class="text-neutral-500">← core: recebe → pensa → responde (max 5 rounds)</span></div>
-<div class="text-neutral-300 ml-4">security/</div>
-<div class="text-emerald-400 ml-8">secrets.py <span class="text-neutral-500">← Fernet + PBKDF2 com UUID do hardware</span></div>
-<div class="text-emerald-400 ml-8">safety.py <span class="text-neutral-500">← blocklist + path traversal + audit log</span></div>
-<div class="text-neutral-300 ml-4">memory/</div>
-<div class="text-emerald-400 ml-8">store.py <span class="text-neutral-500">← SQLite FTS5 + BM25 + deduplicaçêo</span></div>
-<div class="text-neutral-300 ml-4">providers/</div>
-<div class="text-emerald-400 ml-8">base.py <span class="text-neutral-500">← interface abstrata async chat()</span></div>
-<div class="text-neutral-300 ml-4">channels/</div>
-<div class="text-emerald-400 ml-8">base.py <span class="text-neutral-500">← contrato start(), send(), stop()</span></div>
-<div class="text-neutral-300 ml-4">tools/</div>
-<div class="text-emerald-400 ml-8">base.py <span class="text-neutral-500">← name, description, parameters, execute()</span></div>
-<div class="text-neutral-300">workspace/</div>
-<div class="text-blue-400 ml-4">SOUL.md <span class="text-neutral-500">← personalidade da IA</span></div>
-<div class="text-blue-400 ml-4">AGENTS.md <span class="text-neutral-500">← regras de comportamento</span></div>
-<div class="text-blue-400 ml-4">MEMORY.md <span class="text-neutral-500">← fatos de bootstrap</span></div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Regra de Ouro da Estrutura</h3>
-<p class="text-neutral-300">Se você precisa de uma nova funcionalidade, a pergunta é: "Em qual módulo isso pertence?" Nunca misture responsabilidades. Um canal nunca acessa memória diretamente — ele passa pela interface do agente. Essa disciplina é o que mantém o sistema compreensível à medida que cresce.</p>
-</div>
-</section>
-<!-- Tópico 6 -->
-<section class="mb-16" id="topico-6">
-<div class="flex items-center space-x-4 mb-6">
-<span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span>
-<h2 class="text-2xl font-bold">🚀 Por que Construir do Zero em 2026</h2>
-</div>
-<p class="text-neutral-300 mb-6 leading-relaxed">
-        As APIs de LLM amadureceram. A interface da Anthropic, OpenAI e Mistral é estável e bem documentada. O <strong class="text-emerald-400">custo de abstrair sobre essas APIs</strong> — que era justificável quando elas mudavam a cada semana — já nêo se justifica para projetos sérios com prazo de anos.
-      </p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6">
-<h4 class="font-bold text-emerald-400 mb-4">✓ Vantagens de Construir do Zero</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>100% de controle sobre o comportamento</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Debug direto sem intermediários</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Zero dependências desnecessárias</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Segurança auditável em cada linha</span></li>
-<li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Performance otimizável por caso de uso</span></li>
-</ul>
-</div>
-<div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-<h4 class="font-bold text-red-400 mb-4">✗ Custos Que Você Assume</h4>
-<ul class="space-y-2 text-sm text-neutral-300">
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Mais código inicial para escrever</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sem receitas prontas de frameworks</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Curva de aprendizado mais longa</span></li>
-<li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Você mantém a infraestrutura</span></li>
-</ul>
-</div>
-</div>
-<div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📈</span> O Argumento Definitivo</h3>
-<p class="text-neutral-300">Em 2026, o mercado está saturado de desenvolvedores que sabem usar wrappers. Sêo poucos os que entendem os fundamentos. Um assistente de IA bem construído, com segurança real e memória persistente, é um ativo pessoal que vai durar anos — e vale o investimento inicial de construir certo.</p>
-</div>
-</section>
-<!-- Resumo -->
-<section class="mb-12">
-<div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do Módulo 1.1</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Frameworks inchados</strong><span class="text-neutral-400"> — O custo de abstraçêo de LangChain e CrewAI supera os benefícios para projetos sérios</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Mercearia de features</strong><span class="text-neutral-400"> — 8 corredores independentes; você pega apenas o que precisa</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Comparaçêo honesta</strong><span class="text-neutral-400"> — INTELECTO ganha em customizaçêo e segurança; frameworks ganham em prototipagem rápida</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Conceito Jarvis</strong><span class="text-neutral-400"> — Identidade persistente, memória de longo prazo e açêo real no mundo</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Mapa do repositório</strong><span class="text-neutral-400"> — 8 arquivos-chave, cada um com responsabilidade única e contrato claro</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Por que 2026</strong><span class="text-neutral-400"> — APIs maduras, custo de abstraçêo alto, diferencial competitivo real para quem entende os fundamentos</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-<h3 class="font-semibold text-emerald-400 mb-2">Próximo Módulo:</h3>
-<p class="text-neutral-300">1.2 — Arquitetura Geral: como os 5 componentes se conectam e o fluxo completo de uma mensagem</p>
-</div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para Trilha 1</a>
-<a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="modulo-1-2.html">Próximo Módulo →</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8">
-<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-<p>INTELECTO — Módulo 1.1: O que é o INTELECTO · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a></p>
-</div>
-</footer>
-<script>
-    const themeToggle = document.getElementById('theme-toggle');
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .text-emerald-400{color:#059669}html:not(.dark) .bg-emerald-500\/20{background-color:rgba(5,150,105,.12)}html:not(.dark) .bg-emerald-500\/10{background-color:rgba(5,150,105,.08)}html:not(.dark) .border-emerald-500\/30{border-color:rgba(5,150,105,.25)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-intelecto-curso/curso/trilha1/modulo-1-1.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-intelecto-curso/en/curso/trilha1/modulo-1-1.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-intelecto-curso/es/curso/trilha1/modulo-1-1.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-1-1.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../../en/curso/trilha1/modulo-1-1.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha1/modulo-1-1.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"> <span class="text-2xl">🤖</span><span class="font-bold text-lg hidden sm:inline">INTELECTO</span> </a> <span class="text-neutral-600">|</span> <a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a> </div> <div class="flex items-center space-x-2"> <a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-emerald-400 bg-emerald-500/10" href="index.html">T1 Fundamentos</a> <button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a class="hover:text-emerald-400" href="../../index.html">Início</a> <span>/</span> <a class="hover:text-emerald-400" href="index.html">Trilha 1</a> <span>/</span> <span class="text-emerald-400">Módulo 1.1</span> </div> </nav> <header class="bg-gradient-to-br from-emerald-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-semibold rounded-full mb-4">MÓDULO 1.1</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🧠 O que é o INTELECTO</h1> <p class="text-lg text-neutral-400 max-w-3xl">Filosofia "sem frameworks inchados", o conceito de mercearia de features, comparação com LangChain e CrewAI, e por que construir do zero faz sentido em 2026.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">60</div><div class="text-xs text-neutral-400">Minutos</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-emerald-400">Teoria</div><div class="text-xs text-neutral-400">Tipo</div></div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-16" id="topico-1"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">🤔 O Problema dos Frameworks Inchados</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Em 2024, construir um assistente de IA se tornou sinônimo de instalar LangChain — um framework que nasceu para simplificar mas cresceu tanto que hoje tem <strong class="text-emerald-400">mais de 200 dependências diretas</strong> e leva minutos apenas para importar. O custo de abstração, que deveria economizar tempo, virou uma dívida técnica gigantesca. </p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">📊</span> O Custo Real da Abstração</h3> <p class="text-neutral-300 mb-4">Cada camada de abstração que você adiciona tem um preço. No desenvolvimento ágil de IA, esse preço se manifesta de três formas concretas:</p> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Tempo de debug multiplicado:</strong> Quando algo falha dentro de uma abstração, você depura código que não escreveu</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Vendor lock-in silencioso:</strong> Migrar de LangChain para outra solução requer reescrever quase tudo</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400 mt-1">•</span><span><strong>Performance degradada:</strong> Camadas desnecessárias adicionam latência real nas requisições</span></li> </ul> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6 mb-6"> <h3 class="text-lg font-semibold mb-4">📦 Comparativo de Tamanho</h3> <div class="font-mono text-sm space-y-2"> <div class="flex justify-between items-center p-3 bg-red-900/20 rounded-lg border border-red-500/20"> <span class="text-red-400">LangChain</span> <span class="text-neutral-400">~200+ dependências · startup lento · debug complexo</span> </div> <div class="flex justify-between items-center p-3 bg-yellow-900/20 rounded-lg border border-yellow-500/20"> <span class="text-yellow-400">CrewAI</span> <span class="text-neutral-400">~50 dependências · modelo rígido · multi-agentes forçado</span> </div> <div class="flex justify-between items-center p-3 bg-emerald-900/20 rounded-lg border border-emerald-500/20"> <span class="text-emerald-400">INTELECTO</span> <span class="text-neutral-400">~5 dependências · startup instantâneo · 100% controlável</span> </div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica Prática</h3> <p class="text-neutral-300">Antes de adotar qualquer framework, faça este teste: "Consigo explicar exatamente o que acontece entre a mensagem do usuário e a resposta da IA?" Se a resposta for não, você tem uma caixa preta — e caixas pretas em produção são perigosas.</p> </div> </section> <section class="mb-16" id="topico-2"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">🛒 A Mercearia de Features</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> O INTELECTO é organizado como uma <strong class="text-emerald-400">mercearia de funcionalidades</strong>. Existem 8 corredores, cada um com componentes independentes. Você entra, pega o que precisa e sai. Nenhum componente força a instalação de outro — cada um tem suas próprias dependências mínimas. </p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🏪</span> Os 8 Corredores</h3> <div class="grid grid-cols-2 gap-3"> <div class="flex items-center space-x-2"><span>🧬</span><span class="text-sm">Identidade e Personalidade</span></div> <div class="flex items-center space-x-2"><span>🛡</span><span class="text-sm">Segurança e Proteção</span></div> <div class="flex items-center space-x-2"><span>💬</span><span class="text-sm">Canais de Comunicação</span></div> <div class="flex items-center space-x-2"><span>🧠</span><span class="text-sm">Memória e Conhecimento</span></div> <div class="flex items-center space-x-2"><span>⚙</span><span class="text-sm">Automação e Agendamento</span></div> <div class="flex items-center space-x-2"><span>🔗</span><span class="text-sm">Integrações de LLMs</span></div> <div class="flex items-center space-x-2"><span>🧰</span><span class="text-sm">Skills e Ferramentas</span></div> <div class="flex items-center space-x-2"><span>🏗</span><span class="text-sm">Padrões de Arquitetura</span></div> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Montagem Mínima</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Agent Loop (obrigatório)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>1 Provider (ex: OpenRouter)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>1 Canal (ex: Telegram)</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>SOUL.md básico</span></li> </ul> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6"> <h4 class="font-bold text-blue-400 mb-4">+ Opcional por Caso de Uso</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-blue-400">+</span><span>Memória SQLite (se precisar persistência)</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">+</span><span>Segurança IronClaw (se exposição pública)</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">+</span><span>Google Workspace (se usa GSuite)</span></li> <li class="flex items-start space-x-2"><span class="text-blue-400">+</span><span>Cron (se precisar proatividade)</span></li> </ul> </div> </div> </section> <section class="mb-16" id="topico-3"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">⚔ INTELECTO vs LangChain vs CrewAI</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> A comparação honesta importa porque cada ferramenta existe para um propósito diferente. <strong class="text-emerald-400">LangChain</strong> é ótimo para prototipagem rápida com chains pré-definidas. <strong class="text-emerald-400">CrewAI</strong> brilha em pipelines de multi-agentes com papéis fixos. O INTELECTO é para quem quer um assistente pessoal real, customizável e auditável. </p> <div class="overflow-x-auto mb-6"> <table class="w-full text-sm border-collapse"> <thead> <tr class="border-b border-dark-600"> <th class="text-left py-3 px-4 text-neutral-400">Critério</th> <th class="text-center py-3 px-4 text-red-400">LangChain</th> <th class="text-center py-3 px-4 text-yellow-400">CrewAI</th> <th class="text-center py-3 px-4 text-emerald-400">INTELECTO</th> </tr> </thead> <tbody class="divide-y divide-dark-700"> <tr><td class="py-3 px-4 text-neutral-400">Dependências</td><td class="py-3 px-4 text-center text-red-400">200+</td><td class="py-3 px-4 text-center text-yellow-400">~50</td><td class="py-3 px-4 text-center text-emerald-400">~5</td></tr> <tr><td class="py-3 px-4 text-neutral-400">Startup Time</td><td class="py-3 px-4 text-center text-red-400">Lento</td><td class="py-3 px-4 text-center text-yellow-400">Médio</td><td class="py-3 px-4 text-center text-emerald-400">Instantâneo</td></tr> <tr><td class="py-3 px-4 text-neutral-400">Debug</td><td class="py-3 px-4 text-center text-red-400">Complexo</td><td class="py-3 px-4 text-center text-yellow-400">Médio</td><td class="py-3 px-4 text-center text-emerald-400">Direto</td></tr> <tr><td class="py-3 px-4 text-neutral-400">Customização</td><td class="py-3 px-4 text-center text-yellow-400">Limitada</td><td class="py-3 px-4 text-center text-red-400">Rígida</td><td class="py-3 px-4 text-center text-emerald-400">Total</td></tr> <tr><td class="py-3 px-4 text-neutral-400">Segurança Nativa</td><td class="py-3 px-4 text-center text-red-400">Não</td><td class="py-3 px-4 text-center text-red-400">Não</td><td class="py-3 px-4 text-center text-emerald-400">IronClaw</td></tr> <tr><td class="py-3 px-4 text-neutral-400">Memória Persistente</td><td class="py-3 px-4 text-center text-yellow-400">Plugin</td><td class="py-3 px-4 text-center text-yellow-400">Básica</td><td class="py-3 px-4 text-center text-emerald-400">SQLite FTS5</td></tr> </tbody> </table> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Quando Usar Cada Um</h3> <p class="text-neutral-300">Use LangChain para demos e PoCs rápidos. Use CrewAI para pipelines de processamento com papéis de agentes bem definidos. Use INTELECTO quando você quer um assistente pessoal que vai crescer com você por anos, com controle total e segurança auditável.</p> </div> </section> <section class="mb-16" id="topico-4"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">🎯 O Conceito Jarvis</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Tony Stark não usava um chatbot — ele usava um assistente que <strong class="text-emerald-400">conhecia seus projetos, sua agenda, seus hábitos</strong> e agia proativamente. Jarvis não esperava ser perguntado — ele monitorava, alertava e executava. O INTELECTO é projetado para esse nível de integração. </p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4 flex items-center"><span class="mr-2">🤖</span> Chatbot vs Assistente Jarvis</h3> <div class="space-y-4"> <div class="flex items-start space-x-4"> <div class="w-24 flex-shrink-0 text-center"> <div class="bg-red-900/20 rounded-lg p-2 text-red-400 text-xs font-semibold">CHATBOT</div> </div> <div class="flex-1 text-sm text-neutral-300">Responde perguntas. Esquece tudo quando a conversa termina. Não tem identidade. Não age no mundo real. Não conhece você.</div> </div> <div class="flex items-start space-x-4"> <div class="w-24 flex-shrink-0 text-center"> <div class="bg-emerald-900/20 rounded-lg p-2 text-emerald-400 text-xs font-semibold">JARVIS</div> </div> <div class="flex-1 text-sm text-neutral-300">Lembra de conversas passadas. Conhece sua personalidade e valores. Age proativamente. Executa tarefas reais (código, e-mail, calendário). Aprende com o tempo.</div> </div> </div> </div> <div class="space-y-4 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold text-sm">1</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold mb-1">Identidade Persistente</h4> <p class="text-sm text-neutral-400">O Jarvis tem um nome, um tom de voz, valores definidos no SOUL.md. Ele é consistente em todas as conversas, em todos os canais.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold text-sm">2</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold mb-1">Memória de Longo Prazo</h4> <p class="text-sm text-neutral-400">SQLite FTS5 persiste fatos importantes extraídos automaticamente de cada conversa. "Sei que você prefere Python. Sei que seu prazo é sexta."</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center"><span class="text-emerald-400 font-bold text-sm">3</span></div> <div class="flex-1 bg-dark-800 rounded-xl p-5 border border-dark-600"> <h4 class="font-semibold mb-1">Ação no Mundo Real</h4> <p class="text-sm text-neutral-400">Ferramentas reais: criar evento no Google Calendar, fazer commit no GitHub, enviar e-mail, pesquisar na web. Não apenas responder — executar.</p> </div> </div> </div> </section> <section class="mb-16" id="topico-5"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">📦 Arquivos-Chave do Projeto</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> O repositório INTELECTO tem uma estrutura deliberada. Cada arquivo tem uma única responsabilidade e um contrato claro. Conhecer o mapa antes de mergulhar no código economiza horas de orientação perdida. </p> <div class="bg-gradient-to-br from-emerald-900/30 to-dark-800 rounded-xl border border-emerald-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-emerald-400 mb-4">🗂 Mapa do Repositório</h3> <div class="font-mono text-sm space-y-1"> <div class="text-neutral-300">intelecto/</div> <div class="text-neutral-300 ml-4">agent/</div> <div class="text-emerald-400 ml-8">context.py <span class="text-neutral-500">← monta system prompt com workspace/</span></div> <div class="text-emerald-400 ml-8">loop.py <span class="text-neutral-500">← core: recebe → pensa → responde (max 5 rounds)</span></div> <div class="text-neutral-300 ml-4">security/</div> <div class="text-emerald-400 ml-8">secrets.py <span class="text-neutral-500">← Fernet + PBKDF2 com UUID do hardware</span></div> <div class="text-emerald-400 ml-8">safety.py <span class="text-neutral-500">← blocklist + path traversal + audit log</span></div> <div class="text-neutral-300 ml-4">memory/</div> <div class="text-emerald-400 ml-8">store.py <span class="text-neutral-500">← SQLite FTS5 + BM25 + deduplicação</span></div> <div class="text-neutral-300 ml-4">providers/</div> <div class="text-emerald-400 ml-8">base.py <span class="text-neutral-500">← interface abstrata async chat()</span></div> <div class="text-neutral-300 ml-4">channels/</div> <div class="text-emerald-400 ml-8">base.py <span class="text-neutral-500">← contrato start(), send(), stop()</span></div> <div class="text-neutral-300 ml-4">tools/</div> <div class="text-emerald-400 ml-8">base.py <span class="text-neutral-500">← name, description, parameters, execute()</span></div> <div class="text-neutral-300">workspace/</div> <div class="text-blue-400 ml-4">SOUL.md <span class="text-neutral-500">← personalidade da IA</span></div> <div class="text-blue-400 ml-4">AGENTS.md <span class="text-neutral-500">← regras de comportamento</span></div> <div class="text-blue-400 ml-4">MEMORY.md <span class="text-neutral-500">← fatos de bootstrap</span></div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Regra de Ouro da Estrutura</h3> <p class="text-neutral-300">Se você precisa de uma nova funcionalidade, a pergunta é: "Em qual módulo isso pertence?" Nunca misture responsabilidades. Um canal nunca acessa memória diretamente — ele passa pela interface do agente. Essa disciplina é o que mantém o sistema compreensível à medida que cresce.</p> </div> </section> <section class="mb-16" id="topico-6"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">🚀 Por que Construir do Zero em 2026</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> As APIs de LLM amadureceram. A interface da Anthropic, OpenAI e Mistral é estável e bem documentada. O <strong class="text-emerald-400">custo de abstrair sobre essas APIs</strong> — que era justificável quando elas mudavam a cada semana — já não se justifica para projetos sérios com prazo de anos. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-emerald-900/20 rounded-xl border border-emerald-500/30 p-6"> <h4 class="font-bold text-emerald-400 mb-4">✓ Vantagens de Construir do Zero</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>100% de controle sobre o comportamento</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Debug direto sem intermediários</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Zero dependências desnecessárias</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Segurança auditável em cada linha</span></li> <li class="flex items-start space-x-2"><span class="text-emerald-400">✓</span><span>Performance otimizável por caso de uso</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Custos Que Você Assume</h4> <ul class="space-y-2 text-sm text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Mais código inicial para escrever</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Sem receitas prontas de frameworks</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Curva de aprendizado mais longa</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Você mantém a infraestrutura</span></li> </ul> </div> </div> <div class="bg-blue-900/20 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4 flex items-center"><span class="mr-2">📈</span> O Argumento Definitivo</h3> <p class="text-neutral-300">Em 2026, o mercado está saturado de desenvolvedores que sabem usar wrappers. São poucos os que entendem os fundamentos. Um assistente de IA bem construído, com segurança real e memória persistente, é um ativo pessoal que vai durar anos — e vale o investimento inicial de construir certo.</p> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-emerald-900/40 via-dark-800 to-dark-800 rounded-xl border border-emerald-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do Módulo 1.1</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Frameworks inchados</strong><span class="text-neutral-400"> — O custo de abstração de LangChain e CrewAI supera os benefícios para projetos sérios</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Mercearia de features</strong><span class="text-neutral-400"> — 8 corredores independentes; você pega apenas o que precisa</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Comparação honesta</strong><span class="text-neutral-400"> — INTELECTO ganha em customização e segurança; frameworks ganham em prototipagem rápida</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Conceito Jarvis</strong><span class="text-neutral-400"> — Identidade persistente, memória de longo prazo e ação real no mundo</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Mapa do repositório</strong><span class="text-neutral-400"> — 8 arquivos-chave, cada um com responsabilidade única e contrato claro</span></div></div> <div class="flex items-start space-x-3"><span class="text-emerald-400 mt-1">✓</span><div><strong>Por que 2026</strong><span class="text-neutral-400"> — APIs maduras, custo de abstração alto, diferencial competitivo real para quem entende os fundamentos</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-emerald-400 mb-2">Próximo Módulo:</h3> <p class="text-neutral-300">1.2 — Arquitetura Geral: como os 5 componentes se conectam e o fluxo completo de uma mensagem</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="index.html">← Voltar para Trilha 1</a> <a class="flex-1 text-center px-6 py-3 bg-emerald-600 text-white rounded-lg font-semibold hover:bg-emerald-500 transition-colors" href="modulo-1-2.html">Próximo Módulo →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-8"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>INTELECTO — Módulo 1.1: O que é o INTELECTO · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a></p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -394,7 +43,45 @@
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

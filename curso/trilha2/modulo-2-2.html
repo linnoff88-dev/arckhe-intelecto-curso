@@ -1,181 +1,73 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="pt-BR">
-<head>
-<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Módulo 2.2 — Canais de Comunicaçêo | INTELECTO</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={darkMode:'class',theme:{extend:{colors:{primary:'#6C67BD',dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'}}}}}</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<style>body{font-family:'Inter',sans-serif;}.dark body{background-color:#111827;}html:not(.dark) body{background-color:#f8fafc;}html:not(.dark) .bg-dark-900{background-color:#ffffff;}html:not(.dark) .bg-dark-800{background-color:#f9fafb;}html:not(.dark) .bg-dark-700{background-color:#f3f4f6;}html:not(.dark) .bg-dark-600{background-color:#e5e7eb;}html:not(.dark) .text-neutral-100{color:#111827;}html:not(.dark) .text-neutral-300{color:#4b5563;}html:not(.dark) .text-neutral-400{color:#6b7280;}html:not(.dark) .text-neutral-500{color:#9ca3af;}html:not(.dark) .border-dark-600{border-color:#d1d5db;}html:not(.dark) .text-blue-400{color:#2563eb;}html:not(.dark) .bg-blue-500\/20{background-color:rgba(37,99,235,0.12);}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,0.25);}html:not(.dark) [class*="bg-gradient-to"]{background-image:none!important;}html:not(.dark) .text-primary{color:#6C67BD;}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,0.08);}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,0.25);}html:not(.dark) .text-sky-400{color:#697B93;}html:not(.dark) .text-yellow-400{color:#6C67BD;}html:not(.dark) .hover\:text-sky-300:hover{color:#697B93;}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,0.95);}
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-<link href="https://linnoff88-dev.github.io/arckhe-intelecto-curso/curso/trilha2/modulo-2-2.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-intelecto-curso/en/curso/trilha2/modulo-2-2.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-intelecto-curso/es/curso/trilha2/modulo-2-2.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-2-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="../../en/curso/trilha2/modulo-2-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha2/modulo-2-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
-<nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-14"><div class="flex items-center space-x-4"><a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"><span class="text-2xl">🤖</span><span class="font-bold text-lg hidden sm:inline">INTELECTO</span></a><span class="text-neutral-600">|</span><a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a></div><div class="flex items-center space-x-2"><a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/20" href="index.html">T2 Identidade</a><button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"><svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg><svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg></button></div></div></div></nav>
-<nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"><div class="flex items-center space-x-2 text-sm text-neutral-400"><a class="hover:text-blue-400" href="../../index.html">Início</a><span>/</span><a class="hover:text-blue-400" href="index.html">Trilha 2</a><span>/</span><span class="text-blue-400">Módulo 2.2</span></div></nav>
-<header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.2</span><h1 class="text-3xl sm:text-4xl font-bold mb-4">💬 Canais de Comunicaçêo</h1><p class="text-lg text-neutral-400 max-w-3xl">Telegram, WhatsApp, Discord, Slack, E-mail IMAP e voz. Aprenda o contrato BaseChannel e implemente qualquer canal em minutos.</p><div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"><div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div><div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">60</div><div class="text-xs text-neutral-400">Minutos</div></div><div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div><div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div></div></div></header>
-<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-<section class="mb-16">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">📱 Telegram — O Canal Principal</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Telegram é a escolha default por bons motivos: API estável, gratuita, suporte a arquivos, botões inline, grupos e canais. <strong class="text-blue-400">95% dos casos de uso de assistente pessoal</strong> funcionam perfeitamente no Telegram.</p>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4">📡 Polling vs Webhook</h3>
-<div class="grid grid-cols-2 gap-4">
-<div class="bg-dark-800/50 rounded-lg p-4"><h4 class="font-semibold text-blue-400 mb-2">Polling (Recomendado para dev)</h4><p class="text-sm text-neutral-400">Bot pergunta ao Telegram periodicamente: "tem mensagens novas?". Simples, sem infraestrutura. Latência de 1-2 segundos.</p></div>
-<div class="bg-dark-800/50 rounded-lg p-4"><h4 class="font-semibold text-emerald-400 mb-2">Webhook (Para produçêo)</h4><p class="text-sm text-neutral-400">Telegram envia mensagens diretamente para sua URL. Requer HTTPS público. Latência zero extra. Ideal para VPS.</p></div>
-</div>
-</div>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Segurança no Telegram</h3>
-<p class="text-neutral-300">Configure TELEGRAM_ALLOWED_USERS com apenas os seus IDs. Qualquer pessoa pode enviar mensagem para um bot Telegram — sem whitelist, qualquer pessoa controla seu Jarvis.</p>
-</div>
-</section>
-<section class="mb-16">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">🔗 BaseChannel — O Contrato Universal</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">O <strong class="text-blue-400">BaseChannel</strong> é a abstraçêo que permite ao Agent ser agnóstico ao canal. Nêo importa se você usa Telegram ou Discord — o Agent só chama send() e a implementaçêo cuida do resto.</p>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4">🧩 Interface BaseChannel</h3>
-<div class="font-mono text-sm bg-dark-800 rounded-lg p-4 space-y-1">
-<div class="text-blue-400">class BaseChannel(ABC):</div>
-<br/>
-<div class="text-neutral-400">    @abstractmethod</div>
-<div class="text-neutral-300">    async def start(self) -&gt; None:</div>
-<div class="text-neutral-500">        """Inicializa conexêo e começa a ouvir mensagens"""</div>
-<br/>
-<div class="text-neutral-400">    @abstractmethod</div>
-<div class="text-neutral-300">    async def send(self, user_id: str, message: str) -&gt; None:</div>
-<div class="text-neutral-500">        """Envia resposta ao usuário"""</div>
-<br/>
-<div class="text-neutral-400">    @abstractmethod</div>
-<div class="text-neutral-300">    async def stop(self) -&gt; None:</div>
-<div class="text-neutral-500">        """Fecha conexêo graciosamente"""</div>
-</div>
-</div>
-</section>
-<section class="mb-16">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">💚 WhatsApp via API Business</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">No Brasil, WhatsApp é insubstituível. A <strong class="text-blue-400">Meta Business API</strong> permite integraçêo oficial — sem risco de ban, com suporte a mídia e templates aprovados.</p>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4">📋 Fluxo de Integraçêo WhatsApp</h3>
-<div class="space-y-3">
-<div class="flex items-start space-x-3"><div class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</div><p class="text-sm text-neutral-300">Criar conta Meta Business e aplicativo</p></div>
-<div class="flex items-start space-x-3"><div class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</div><p class="text-sm text-neutral-300">Habilitar WhatsApp Business API e gerar token</p></div>
-<div class="flex items-start space-x-3"><div class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</div><p class="text-sm text-neutral-300">Configurar webhook com verificaçêo de token</p></div>
-<div class="flex items-start space-x-3"><div class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</div><p class="text-sm text-neutral-300">Implementar WhatsAppChannel estendendo BaseChannel</p></div>
-</div>
-</div>
-</section>
-<section class="mb-16">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">💬 Discord e Slack</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">Para equipes, Discord e Slack sêo os canais naturais. Um Jarvis dentro do workspace da equipe <strong class="text-blue-400">elimina a necessidade de sair da plataforma</strong> para fazer perguntas ao assistente.</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-<h4 class="font-bold text-indigo-400 mb-3">🎮 Discord</h4>
-<ul class="space-y-2 text-sm text-neutral-400">
-<li>• discord.py com eventos on_message</li>
-<li>• Slash commands para interaçêo estruturada</li>
-<li>• Thread por conversa para organizaçêo</li>
-<li>• Reactions para aprovaçêo/rejeiçêo</li>
-</ul>
-</div>
-<div class="bg-dark-800 rounded-xl border border-dark-600 p-6">
-<h4 class="font-bold text-emerald-400 mb-3">💼 Slack</h4>
-<ul class="space-y-2 text-sm text-neutral-400">
-<li>• Bolt SDK com OAuth 2.0</li>
-<li>• Events API para escuta de mensagens</li>
-<li>• Mention handler (@atlas)</li>
-<li>• Block Kit para respostas ricas</li>
-</ul>
-</div>
-</div>
-</section>
-<section class="mb-16">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span><h2 class="text-2xl font-bold">📧 Canal de E-mail IMAP</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">E-mail é o canal com maior ROI para automaçêo. Triagem, categorizaçêo e resposta automática de e-mails rotineiros <strong class="text-blue-400">economiza horas semanais</strong> sem exigir mudança de hábito — o Jarvis opera na sua caixa de entrada existente.</p>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4">📬 Fluxo de E-mail</h3>
-<div class="font-mono text-sm bg-dark-800 rounded-lg p-4">
-<div class="text-neutral-500"># Diagrama de fluxo</div>
-<div class="text-neutral-300">Caixa IMAP ──→ IMAP poll (30s) ──→ Novo e-mail?</div>
-<div class="text-neutral-300">                                      │</div>
-<div class="text-neutral-300">                                      ▼</div>
-<div class="text-neutral-300">                              Parse MIME + extrai texto</div>
-<div class="text-neutral-300">                                      │</div>
-<div class="text-neutral-300">                                      ▼</div>
-<div class="text-neutral-300">                              Agent.process(email)</div>
-<div class="text-neutral-300">                                      │</div>
-<div class="text-neutral-300">                              ┌───────┴───────┐</div>
-<div class="text-neutral-300">                         Auto-reply         Draft para revisêo</div>
-</div>
-</div>
-</section>
-<section class="mb-16">
-<div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">🎤 Palavra de Ativaçêo por Voz</h2></div>
-<p class="text-neutral-300 mb-6 leading-relaxed">O canal de voz transforma o Jarvis em um assistente truly hands-free. Com <strong class="text-blue-400">Whisper para transcriçêo</strong> e uma word de ativaçêo configurável, você fala naturalmente e o Jarvis responde em voz.</p>
-<div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6">
-<h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica de Latência</h3>
-<p class="text-neutral-300">Para resposta de voz em tempo real, use Whisper tiny (velocidade) para transcriçêo e um modelo TTS local para síntese. Latência total abaixo de 1 segundo é possível com hardware médio.</p>
-</div>
-<div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6">
-<h3 class="text-lg font-semibold text-blue-400 mb-4">🎙 Pipeline de Voz</h3>
-<div class="font-mono text-sm space-y-1 text-neutral-300">
-<div>Microfone → VAD (detecta fala) → Buffer de áudio</div>
-<div>         → Wake word check ("Atlas"?)</div>
-<div>         → Whisper STT → texto transcrito</div>
-<div>         → Agent.process(texto)</div>
-<div>         → TTS (text-to-speech)</div>
-<div>         → Speaker (resposta em voz)</div>
-</div>
-</div>
-</section>
-<section class="mb-12">
-<div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8">
-<h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do Módulo 2.2</h2>
-<div class="space-y-4 mb-8">
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong>Telegram</strong><span class="text-neutral-400"> — Canal padrêo: gratuito, robusto, polling ou webhook</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong>BaseChannel</strong><span class="text-neutral-400"> — Contrato de 3 métodos: start(), send(), stop()</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong>WhatsApp</strong><span class="text-neutral-400"> — Meta Business API, webhook HTTPS, alto ROI no Brasil</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong>Discord/Slack</strong><span class="text-neutral-400"> — Canais de equipe com slash commands e eventos</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong>E-mail IMAP</strong><span class="text-neutral-400"> — Triagem e resposta automática, maior ROI em horas economizadas</span></div></div>
-<div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong>Voz</strong><span class="text-neutral-400"> — Whisper STT + wake word + TTS para interaçêo hands-free</span></div></div>
-</div>
-<div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-blue-400 mb-2">Próximo Módulo:</h3><p class="text-neutral-300">2.3 — Memória e Conhecimento: SQLite FTS5, BM25, 2 camadas e compactaçêo automática</p></div>
-<div class="flex flex-col sm:flex-row gap-4">
-<a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-2-1.html">← Módulo 2.1</a>
-<a class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors" href="modulo-2-3.html">Próximo: Módulo 2.3 →</a>
-</div>
-</div>
-</section>
-</main>
-<footer class="border-t border-dark-600 py-8 mt-8"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>INTELECTO — Módulo 2.2: Canais de Comunicaçêo · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">ARCKHÉ AI</a></p></div></footer>
-<script>const themeToggle=document.getElementById('theme-toggle');const themeToggleDarkIcon=document.getElementById('theme-toggle-dark-icon');const themeToggleLightIcon=document.getElementById('theme-toggle-light-icon');const html=document.documentElement;if(localStorage.getItem('theme')==='light'){themeToggleDarkIcon.classList.remove('hidden');html.classList.remove('dark');}else{themeToggleLightIcon.classList.remove('hidden');}themeToggle.addEventListener('click',()=>{themeToggleDarkIcon.classList.toggle('hidden');themeToggleLightIcon.classList.toggle('hidden');html.classList.toggle('dark');localStorage.setItem('theme',html.classList.contains('dark')?'dark':'light');});</script>
-</body>
-</html>
+<!DOCTYPE html> <html class="dark" lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="utf-8"><meta content="width=device-width,initial-scale=1" name="viewport"> <title>Módulo 2.2 — Canais de Comunicação | INTELECTO</title> <script src="https://cdn.tailwindcss.com"></script> <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{primary:'#6C67BD',dark:{900:'#111827',800:'#1f2937',700:'#374151',600:'#4b5563'}}}}}</script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .text-blue-400{color:#2563eb}html:not(.dark) .bg-blue-500\/20{background-color:rgba(37,99,235,.12)}html:not(.dark) .border-blue-500\/30{border-color:rgba(37,99,235,.25)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <link href="https://linnoff88-dev.github.io/arckhe-intelecto-curso/curso/trilha2/modulo-2-2.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-intelecto-curso/en/curso/trilha2/modulo-2-2.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-intelecto-curso/es/curso/trilha2/modulo-2-2.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="modulo-2-2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">PT</a><a href="../../en/curso/trilha2/modulo-2-2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="../../es/curso/trilha2/modulo-2-2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-14"><div class="flex items-center space-x-4"><a class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300" href="../../index.html"><span class="text-2xl">🤖</span><span class="font-bold text-lg hidden sm:inline">INTELECTO</span></a><span class="text-neutral-600">|</span><a class="text-sky-400 hover:text-sky-300 text-sm font-medium" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a></div><div class="flex items-center space-x-2"><a class="px-3 py-1.5 rounded-lg text-sm font-semibold text-blue-400 bg-blue-500/20" href="index.html">T2 Identidade</a><button class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2" id="theme-toggle"><svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-dark-icon" viewbox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg><svg class="hidden w-5 h-5 text-neutral-300" fill="currentColor" id="theme-toggle-light-icon" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd"></path></svg></button></div></div></div></nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"><div class="flex items-center space-x-2 text-sm text-neutral-400"><a class="hover:text-blue-400" href="../../index.html">Início</a><span>/</span><a class="hover:text-blue-400" href="index.html">Trilha 2</a><span>/</span><span class="text-blue-400">Módulo 2.2</span></div></nav> <header class="bg-gradient-to-br from-blue-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full mb-4">MÓDULO 2.2</span><h1 class="text-3xl sm:text-4xl font-bold mb-4">💬 Canais de Comunicação</h1><p class="text-lg text-neutral-400 max-w-3xl">Telegram, WhatsApp, Discord, Slack, E-mail IMAP e voz. Aprenda o contrato BaseChannel e implemente qualquer canal em minutos.</p><div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"><div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">6</div><div class="text-xs text-neutral-400">Tópicos</div></div><div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">60</div><div class="text-xs text-neutral-400">Minutos</div></div><div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Básico</div><div class="text-xs text-neutral-400">Nível</div></div><div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"><div class="text-xl font-bold text-blue-400">Prático</div><div class="text-xs text-neutral-400">Tipo</div></div></div></div></header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-16"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">1</span><h2 class="text-2xl font-bold">📱 Telegram — O Canal Principal</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">Telegram é a escolha default por bons motivos: API estável, gratuita, suporte a arquivos, botões inline, grupos e canais. <strong class="text-blue-400">95% dos casos de uso de assistente pessoal</strong> funcionam perfeitamente no Telegram.</p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">📡 Polling vs Webhook</h3> <div class="grid grid-cols-2 gap-4"> <div class="bg-dark-800/50 rounded-lg p-4"><h4 class="font-semibold text-blue-400 mb-2">Polling (Recomendado para dev)</h4><p class="text-sm text-neutral-400">Bot pergunta ao Telegram periodicamente: "tem mensagens novas?". Simples, sem infraestrutura. Latência de 1-2 segundos.</p></div> <div class="bg-dark-800/50 rounded-lg p-4"><h4 class="font-semibold text-emerald-400 mb-2">Webhook (Para produção)</h4><p class="text-sm text-neutral-400">Telegram envia mensagens diretamente para sua URL. Requer HTTPS público. Latência zero extra. Ideal para VPS.</p></div> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Segurança no Telegram</h3> <p class="text-neutral-300">Configure TELEGRAM_ALLOWED_USERS com apenas os seus IDs. Qualquer pessoa pode enviar mensagem para um bot Telegram — sem whitelist, qualquer pessoa controla seu Jarvis.</p> </div> </section> <section class="mb-16"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">2</span><h2 class="text-2xl font-bold">🔗 BaseChannel — O Contrato Universal</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">O <strong class="text-blue-400">BaseChannel</strong> é a abstração que permite ao Agent ser agnóstico ao canal. Não importa se você usa Telegram ou Discord — o Agent só chama send() e a implementação cuida do resto.</p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">🧩 Interface BaseChannel</h3> <div class="font-mono text-sm bg-dark-800 rounded-lg p-4 space-y-1"> <div class="text-blue-400">class BaseChannel(ABC):</div> <br> <div class="text-neutral-400"> @abstractmethod</div> <div class="text-neutral-300"> async def start(self) -&gt; None:</div> <div class="text-neutral-500"> """Inicializa conexão e começa a ouvir mensagens"""</div> <br> <div class="text-neutral-400"> @abstractmethod</div> <div class="text-neutral-300"> async def send(self, user_id: str, message: str) -&gt; None:</div> <div class="text-neutral-500"> """Envia resposta ao usuário"""</div> <br> <div class="text-neutral-400"> @abstractmethod</div> <div class="text-neutral-300"> async def stop(self) -&gt; None:</div> <div class="text-neutral-500"> """Fecha conexão graciosamente"""</div> </div> </div> </section> <section class="mb-16"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">3</span><h2 class="text-2xl font-bold">💚 WhatsApp via API Business</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">No Brasil, WhatsApp é insubstituível. A <strong class="text-blue-400">Meta Business API</strong> permite integração oficial — sem risco de ban, com suporte a mídia e templates aprovados.</p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">📋 Fluxo de Integração WhatsApp</h3> <div class="space-y-3"> <div class="flex items-start space-x-3"><div class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</div><p class="text-sm text-neutral-300">Criar conta Meta Business e aplicativo</p></div> <div class="flex items-start space-x-3"><div class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</div><p class="text-sm text-neutral-300">Habilitar WhatsApp Business API e gerar token</p></div> <div class="flex items-start space-x-3"><div class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</div><p class="text-sm text-neutral-300">Configurar webhook com verificação de token</p></div> <div class="flex items-start space-x-3"><div class="w-6 h-6 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold flex items-center justify-center flex-shrink-0">4</div><p class="text-sm text-neutral-300">Implementar WhatsAppChannel estendendo BaseChannel</p></div> </div> </div> </section> <section class="mb-16"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">4</span><h2 class="text-2xl font-bold">💬 Discord e Slack</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">Para equipes, Discord e Slack são os canais naturais. Um Jarvis dentro do workspace da equipe <strong class="text-blue-400">elimina a necessidade de sair da plataforma</strong> para fazer perguntas ao assistente.</p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <h4 class="font-bold text-indigo-400 mb-3">🎮 Discord</h4> <ul class="space-y-2 text-sm text-neutral-400"> <li>• discord.py com eventos on_message</li> <li>• Slash commands para interação estruturada</li> <li>• Thread por conversa para organização</li> <li>• Reactions para aprovação/rejeição</li> </ul> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-6"> <h4 class="font-bold text-emerald-400 mb-3">💼 Slack</h4> <ul class="space-y-2 text-sm text-neutral-400"> <li>• Bolt SDK com OAuth 2.0</li> <li>• Events API para escuta de mensagens</li> <li>• Mention handler (@atlas)</li> <li>• Block Kit para respostas ricas</li> </ul> </div> </div> </section> <section class="mb-16"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">5</span><h2 class="text-2xl font-bold">📧 Canal de E-mail IMAP</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">E-mail é o canal com maior ROI para automação. Triagem, categorização e resposta automática de e-mails rotineiros <strong class="text-blue-400">economiza horas semanais</strong> sem exigir mudança de hábito — o Jarvis opera na sua caixa de entrada existente.</p> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">📬 Fluxo de E-mail</h3> <div class="font-mono text-sm bg-dark-800 rounded-lg p-4"> <div class="text-neutral-500"># Diagrama de fluxo</div> <div class="text-neutral-300">Caixa IMAP ──→ IMAP poll (30s) ──→ Novo e-mail?</div> <div class="text-neutral-300"> │</div> <div class="text-neutral-300"> ▼</div> <div class="text-neutral-300"> Parse MIME + extrai texto</div> <div class="text-neutral-300"> │</div> <div class="text-neutral-300"> ▼</div> <div class="text-neutral-300"> Agent.process(email)</div> <div class="text-neutral-300"> │</div> <div class="text-neutral-300"> ┌───────┴───────┐</div> <div class="text-neutral-300"> Auto-reply Draft para revisão</div> </div> </div> </section> <section class="mb-16"> <div class="flex items-center space-x-4 mb-6"><span class="flex items-center justify-center w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 font-bold text-xl">6</span><h2 class="text-2xl font-bold">🎤 Palavra de Ativação por Voz</h2></div> <p class="text-neutral-300 mb-6 leading-relaxed">O canal de voz transforma o Jarvis em um assistente truly hands-free. Com <strong class="text-blue-400">Whisper para transcrição</strong> e uma word de ativação configurável, você fala naturalmente e o Jarvis responde em voz.</p> <div class="bg-primary/10 rounded-xl border border-primary/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"><span class="mr-2">💡</span> Dica de Latência</h3> <p class="text-neutral-300">Para resposta de voz em tempo real, use Whisper tiny (velocidade) para transcrição e um modelo TTS local para síntese. Latência total abaixo de 1 segundo é possível com hardware médio.</p> </div> <div class="bg-gradient-to-br from-blue-900/30 to-dark-800 rounded-xl border border-blue-500/30 p-6"> <h3 class="text-lg font-semibold text-blue-400 mb-4">🎙 Pipeline de Voz</h3> <div class="font-mono text-sm space-y-1 text-neutral-300"> <div>Microfone → VAD (detecta fala) → Buffer de áudio</div> <div> → Wake word check ("Atlas"?)</div> <div> → Whisper STT → texto transcrito</div> <div> → Agent.process(texto)</div> <div> → TTS (text-to-speech)</div> <div> → Speaker (resposta em voz)</div> </div> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-blue-900/40 via-dark-800 to-dark-800 rounded-xl border border-blue-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do Módulo 2.2</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong>Telegram</strong><span class="text-neutral-400"> — Canal padrão: gratuito, robusto, polling ou webhook</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong>BaseChannel</strong><span class="text-neutral-400"> — Contrato de 3 métodos: start(), send(), stop()</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong>WhatsApp</strong><span class="text-neutral-400"> — Meta Business API, webhook HTTPS, alto ROI no Brasil</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong>Discord/Slack</strong><span class="text-neutral-400"> — Canais de equipe com slash commands e eventos</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong>E-mail IMAP</strong><span class="text-neutral-400"> — Triagem e resposta automática, maior ROI em horas economizadas</span></div></div> <div class="flex items-start space-x-3"><span class="text-blue-400 mt-1">✓</span><div><strong>Voz</strong><span class="text-neutral-400"> — Whisper STT + wake word + TTS para interação hands-free</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"><h3 class="font-semibold text-blue-400 mb-2">Próximo Módulo:</h3><p class="text-neutral-300">2.3 — Memória e Conhecimento: SQLite FTS5, BM25, 2 camadas e compactação automática</p></div> <div class="flex flex-col sm:flex-row gap-4"> <a class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors" href="modulo-2-1.html">← Módulo 2.1</a> <a class="flex-1 text-center px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-500 transition-colors" href="modulo-2-3.html">Próximo: Módulo 2.3 →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-8"><div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"><p>INTELECTO — Módulo 2.2: Canais de Comunicação · <a class="text-sky-400 hover:text-sky-300" href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank">Arckhé</a></p></div></footer> <script>const themeToggle=document.getElementById('theme-toggle');const themeToggleDarkIcon=document.getElementById('theme-toggle-dark-icon');const themeToggleLightIcon=document.getElementById('theme-toggle-light-icon');const html=document.documentElement;if(localStorage.getItem('theme')==='light'){themeToggleDarkIcon.classList.remove('hidden');html.classList.remove('dark');}else{themeToggleLightIcon.classList.remove('hidden');}themeToggle.addEventListener('click',()=>{themeToggleDarkIcon.classList.toggle('hidden');themeToggleLightIcon.classList.toggle('hidden');html.classList.toggle('dark');localStorage.setItem('theme',html.classList.contains('dark')?'dark':'light');});</script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
