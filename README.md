@@ -1,25 +1,25 @@
-[![arckhe-intelecto-curso — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-intelecto-curso/)
-
 # arckhe-intelecto-curso — ARCKHÉ AI
 
-Conteúdo do ecossistema **ARCKHÉ AI** publicado neste repositório.
+[![arckhe-intelecto-curso](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-intelecto-curso/)
 
-**URL:** https://linnoff88-dev.github.io/arckhe-intelecto-curso/
+**Conteúdo completo:** [https://linnoff88-dev.github.io/arckhe-intelecto-curso/](https://linnoff88-dev.github.io/arckhe-intelecto-curso/)
 
-## Estrutura
+## O que há neste repositório
 
-| Pasta | Conteúdo |
-|---|---|
-| `curso/` | Conteúdo publicado |
-| `en/` | Conteúdo publicado |
-| `es/` | Conteúdo publicado |
-| `i18n/` | Conteúdo publicado |
+- `curso`
+- `en`
+- `es`
+- `i18n`
+- `index.html`
 
-## Navegação
+## Na mesma família (N6)
 
-- [Página publicada](https://linnoff88-dev.github.io/arckhe-intelecto-curso/)
-- [Repositório](https://github.com/linnoff88-dev/arckhe-intelecto-curso)
+Outros projetos do núcleo **N6** — Agentes / Agentic OS (Jarvis, INTELECTO, OpenPCBot, segundo cérebro):
+
+- [loop-r-eng-execucao-longa](https://linnoff88-dev.github.io/arckhe-loop-r-eng-execucao-longa/)
+- [agentes-do-zero](https://linnoff88-dev.github.io/arckhe-agentes-do-zero/)
+- [trabalho-chato-agente](https://linnoff88-dev.github.io/arckhe-trabalho-chato-agente/)
 
 ---
 
-ARCKHÉ AI · [linnoff88-dev/arckhe-intelecto-curso](https://github.com/linnoff88-dev/arckhe-intelecto-curso)
+ARCKHÉ AI · [arckhe-intelecto-curso](https://github.com/linnoff88-dev/arckhe-intelecto-curso)
